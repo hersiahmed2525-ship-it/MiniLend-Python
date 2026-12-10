@@ -1,0 +1,42 @@
+@startuml MiniLend
+
+abstract class Item {
+    - name : str
+    - due_date : str
+    - returned : bool
+}
+
+class Tool
+class Book
+
+class Money {
+    - amount : Decimal
+    - currency : str
+}
+
+class Category {
+    - name : str
+}
+
+class Owner {
+    - name : str
+}
+
+class Borrower {
+    - name : str
+}
+
+class PhoneNumber {
+    - number : str
+}
+
+Item <|-- Tool
+Item <|-- Book
+Item *-- Money : value
+Item o-- "*" Category : categorized by
+Owner "1" o-- "*" Item : owns
+Borrower "1" o-- "*" Item : possesses
+Owner "1" o-- "*" PhoneNumber : has
+Borrower "1" o-- "*" PhoneNumber : has
+
+@enduml

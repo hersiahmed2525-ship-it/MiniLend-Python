@@ -1,0 +1,51 @@
+from decimal import Decimal
+
+from .models.money import Money
+from .models.phone_number import PhoneNumber
+from .models.owner import Owner
+from .models.borrower import Borrower
+from .models.category import Category
+from .models.item import Tool
+
+
+def main() -> None:
+    money = Money(Decimal("1500.00"), "KES")
+
+    owner = Owner("John")
+    owner.add_phone_number(
+        PhoneNumber("+254700111222")
+    )
+
+    borrower = Borrower("Jane")
+    borrower.add_phone_number(
+        PhoneNumber("+254711333444")
+    )
+
+    category1 = Category("Tools")
+    category2 = Category("Workshop")
+
+    drill = Tool(
+        name="Power Drill",
+        due_date="2026-12-20",
+        returned=False,
+        value=money,
+    )
+
+    drill.set_owner(owner)
+    drill.set_borrower(borrower)
+
+    category1.add_item(drill)
+    category2.add_item(drill)
+
+    print(drill)
+    print(f"Value: {drill.value}")
+    print(f"Owner: {drill.owner}")
+    print(f"Borrower: {drill.borrower}")
+    print(
+        "Categories:",
+        [c.name for c in drill.categories]
+    )
+
+
+if __name__ == "__main__":
+    main()
