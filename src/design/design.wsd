@@ -32,11 +32,11 @@ class PhoneNumber {
 
 Item <|-- Tool
 Item <|-- Book
-Item *-- Money : value
-Item o-- "*" Category : categorized by
-Owner "1" o-- "*" Item : owns
-Borrower "1" o-- "*" Item : possesses
-Owner "1" o-- "*" PhoneNumber : has
-Borrower "1" o-- "*" PhoneNumber : has
+Item "0..*" --> "1" Money : has value
+Item "0..*" -- "0..*" Category : categorized by
+Owner "0..1" -- "0..*" Item : owns
+Borrower "0..1" -- "0..*" Item : possesses
+Owner "0..*" -- "0..*" PhoneNumber : has
+Borrower "0..*" -- "0..*" PhoneNumber : has
 
 @enduml
