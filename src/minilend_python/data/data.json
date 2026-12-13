@@ -1,0 +1,72 @@
+{
+  "owners": [
+    {
+      "name": "Hersi",
+      "phone_numbers": [
+        {
+          "number": "+254700111222"
+        }
+      ]
+    }
+  ],
+
+  "borrowers": [
+    {
+      "name": "Alice",
+      "phone_numbers": [
+        {
+          "number": "+254711333444"
+        }
+      ]
+    }
+  ],
+
+  "categories": [
+    {
+      "name": "Programming"
+    },
+    {
+      "name": "Electronics"
+    }
+  ],
+
+  "items": [
+    {
+      "type": "Book",
+      "name": "Clean Code",
+      "due_date": "2026-12-31",
+      "returned": false,
+
+      "value": {
+        "amount": 30.00,
+        "currency": "USD"
+      },
+
+      "owner": "Hersi",
+      "borrower": "Alice",
+
+      "categories": [
+        "Programming"
+      ]
+    },
+
+    {
+      "type": "Tool",
+      "name": "Cordless Drill",
+      "due_date": null,
+      "returned": true,
+
+      "value": {
+        "amount": 120.00,
+        "currency": "USD"
+      },
+
+      "owner": "Hersi",
+      "borrower": null,
+
+      "categories": [
+        "Electronics"
+      ]
+    }
+  ]
+}
