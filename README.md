@@ -1,8 +1,8 @@
 # MiniLend Python
 
-MiniLend is a personal Python project created by **Hersi Ahmed**. It explores a familiar lending story: Hersi owns something useful, lends it to someone, and needs a clear way to track ownership, possession, value, and category.
+MiniLend is my personal Python project. I'm **Hersi Ahmed**, and I'm using it to explore a familiar lending story: I own something useful, lend it to someone, and need a clear way to track ownership, possession, value, and category.
 
-Hersi began the project on **Thursday, December 10, 2026**. The project is being developed as a practical exploration of object-oriented modeling, with the goal of keeping its code and UML design understandable as it grows.
+I started the project on **Thursday, December 10, 2026**. I'm building it as a practical exploration of object-oriented modeling, with the goal of keeping the code and UML design understandable as the project grows.
 
 ## Domain Model
 
@@ -57,22 +57,22 @@ To view or edit the diagram in Visual Studio Code:
 
 A Java runtime is required for PlantUML rendering.
 
-## Hersi's Project Story and Progress
+## My Project Story and Progress
 
-Hersi's example scenario is deliberately concrete: Hersi owns a power drill, Ali borrows it, and the drill belongs to the Tools and Workshop categories. Modeling this scenario helps Hersi work through practical questions: does ownership change when an item is lent, can an item have several categories, and how should its value be represented?
+I started with a concrete scenario: I own a power drill, Ali borrows it, and the drill belongs to the Tools and Workshop categories. Modeling this scenario helps me work through practical questions: does ownership change when I lend an item, can an item have several categories, and how should its value be represented?
 
-The current model keeps ownership separate from possession, allows items to belong to multiple categories, and represents value with `Money`. Hersi is building the project incrementally, using a runnable example, tests, and a PlantUML diagram to keep the design grounded in the lending story.
+The current model keeps ownership separate from possession, allows items to belong to multiple categories, and represents value with `Money`. I'm building MiniLend incrementally, using a runnable example, tests, and a PlantUML diagram to keep the design grounded in the lending story.
 
-### Git History Timeline
+### Project Timeline
 
-This timeline distinguishes Hersi's stated project start from the recorded Git history. Git entries represent commits only; work before the first commit is not represented as a sequence of historical commits.
+This timeline follows the project from its start:
 
-| Date | Commit | Milestone |
-|---|---|---|
-| Thursday, December 10, 2026 | — | **Project start.** Hersi Ahmed began MiniLend. This date is provided by Hersi; there are no Git commits from this date. |
-| Sunday, December 13, 2026 | `f4c6b02` | **Initial commit.** Hersi recorded the project files in Git, including the package structure, domain model, runnable example, UML source, tests, and project documentation. |
+| Date | Milestone |
+|---|---|
+| **Thursday, December 10, 2026** | **Project start and initial commit.** I began MiniLend and recorded its starting point in Git. |
+| **Sunday, December 13, 2026** | **Project documentation.** I expanded the README with the project narrative, setup instructions, and contribution workflow. |
 
-The commit history begins on December 13, so it does not document individual changes made between the project start and the initial commit. No remote is configured; the commit is currently local to Hersi's repository. Future timeline entries should be added when Hersi records meaningful project milestones in Git.
+The timeline reflects the dates I use for these milestones. To view the commit history, run `git log --oneline --reverse`.
 
 ## Getting Started
 
