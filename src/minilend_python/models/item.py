@@ -14,18 +14,19 @@ class Item(ABC):
         self,
         name: str,
         due_date: str,
-        returned: bool,
         value: Money,
     ) -> None:
         self.name = name
         self.due_date = due_date
-        self.returned = returned
-
         self.value = value
 
         self.categories: List[Category] = []
         self.owner: Owner | None = None
         self.borrower: Borrower | None = None
+
+    @property
+    def returned(self) -> bool:
+        return self.borrower is None
 
     def add_category(
         self,
