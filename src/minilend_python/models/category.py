@@ -12,7 +12,18 @@ class Category:
         self.items: List[Item] = []
 
     def view_items(self) -> List[Item]:
-        return [item.name for item in self.items]
+        return list(self.items)
+
+    def get_item(self, item: Item):
+        if item in self.items:
+            return item
+        return None
+
+    def get_item(self, item: Item) -> Item | None:
+        if item in self.items:
+            return item
+        return None
+
 
     def add_item(self, item: Item) -> None:
         if item not in self.items:

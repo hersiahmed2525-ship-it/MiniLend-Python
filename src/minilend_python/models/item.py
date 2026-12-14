@@ -35,6 +35,36 @@ class Item(ABC):
         if category not in self.categories:
             self.categories.append(category)
 
+    def view_categories(self) -> List[Category]:
+        return list(self.categories)
+
+    def get_category(self, category: Category) -> Category | None:
+        if category in self.categories:
+            return category
+        return None
+
+    def update_category(
+        self,
+        old_category: Category,
+        new_category: Category
+    ) -> bool:
+        if old_category not in self.categories:
+            return False
+
+        index = self.categories.index(old_category)
+        if new_category not in self.categories:
+            self.categories[index] = new_category
+        elif new_category != old_category:
+            self.categories.pop(index)
+        return True
+
+    def remove_category(self, category: Category) -> bool:
+        if category not in self.categories:
+            return False
+
+        self.categories.remove(category)
+        return True
+
     def set_owner(
         self,
         owner: Owner
