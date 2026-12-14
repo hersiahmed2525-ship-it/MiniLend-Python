@@ -1,11 +1,12 @@
 from decimal import Decimal
+from datetime import datetime
 
-from .models.money import Money
-from .models.phone_number import PhoneNumber
-from .models.owner import Owner
-from .models.borrower import Borrower
-from .models.category import Category
-from .models.item import Tool
+from models.money import Money
+from models.phone_number import PhoneNumber
+from models.owner import Owner
+from models.borrower import Borrower
+from models.category import Category
+from models.item import Tool
 
 
 def main() -> None:
@@ -27,9 +28,13 @@ def main() -> None:
     drill = Tool(
         name="Power Drill",
         due_date="2026-12-20",
-        returned=False,
         value=money,
     )
+    drill2 = Tool(
+            name="Power Drill 2",
+            due_date="2026-12-20",
+            value=money,
+        )
 
     drill.set_owner(owner)
     drill.set_borrower(borrower)
@@ -37,6 +42,7 @@ def main() -> None:
     category1.add_item(drill)
     category2.add_item(drill)
 
+    category1.update_item(drill, drill2)
     print(drill)
     print(f"Value: {drill.value}")
     print(f"Owner: {drill.owner}")
@@ -45,7 +51,12 @@ def main() -> None:
         "Categories:",
         [c.name for c in drill.categories]
     )
-
+    print([item.name for item in borrower.items])
+    drill.set_borrower(None)
+    print(f"Returned: {drill.returned}")
+    overdue = drill.due_date <= datetime.now().strftime("%Y-%m-%d")
+    print(f"Overdue: {overdue}")
+    category1.view_items()
 
 if __name__ == "__main__":
     main()
