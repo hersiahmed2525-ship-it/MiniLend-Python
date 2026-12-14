@@ -26,6 +26,17 @@ class Owner:
         if phone not in self._phone_numbers:
             self.phone_numbers.append(phone)
 
+    def update_phone_number(self, number: PhoneNumber, new_number: PhoneNumber) -> bool:
+        if number not in self._phone_numbers:
+            return False
+
+        index = self._phone_numbers.index(number)
+        if new_number not in self._phone_numbers:
+            self._phone_numbers[index] = new_number
+        elif new_number != number:
+            self._phone_numbers.pop(index)
+        return True
+
     def add_item(self, item: "Item") -> None:
         if item not in self.items:
             self.items.append(item)

@@ -12,31 +12,23 @@ class Category:
         self.items: List[Item] = []
 
     def view_items(self) -> List[Item]:
-        return list(self.items)
-
-    def get_item(self, item: Item):
-        if item in self.items:
-            return item
-        return None
-
-    def get_item(self, item: Item) -> Item | None:
-        if item in self.items:
-            return item
-        return None
-
+        return [item.name for item in self.items]
 
     def add_item(self, item: Item) -> None:
         if item not in self.items:
             self.items.append(item)
             item.add_category(self)
 
-    def update_item(self, item: Item, new_item: Item) -> None:
-        try:
-            index = self.items.index(item)
-        except ValueError:
-            raise Exception("Item not found in category")
-        else:
+    def update_item(self, item: Item, new_item: Item) -> bool:
+        if item not in self.items:
+            return False
+
+        index = self.items.index(item)
+        if new_item not in self.items:
             self.items[index] = new_item
+        elif new_item != item:
+            self.items.pop(index)
+        return True
 
     def delete_item(self, item: Item) -> None:
         if item in self.items:

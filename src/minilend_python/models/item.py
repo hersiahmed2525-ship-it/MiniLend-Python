@@ -27,21 +27,16 @@ class Item(ABC):
     @property
     def returned(self) -> bool:
         return self.borrower is None
-
+    
+    def view_categories(self) -> List[Category]:
+        return [category.name for category in self.categories]
+    
     def add_category(
         self,
         category: Category
     ) -> None:
         if category not in self.categories:
             self.categories.append(category)
-
-    def view_categories(self) -> List[Category]:
-        return list(self.categories)
-
-    def get_category(self, category: Category) -> Category | None:
-        if category in self.categories:
-            return category
-        return None
 
     def update_category(
         self,

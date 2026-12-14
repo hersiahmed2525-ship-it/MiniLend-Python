@@ -1,12 +1,12 @@
 from decimal import Decimal
 from datetime import datetime
 
-from models.money import Money
-from models.phone_number import PhoneNumber
-from models.owner import Owner
-from models.borrower import Borrower
-from models.category import Category
-from models.item import Tool
+from minilend_python.models.money import Money
+from minilend_python.models.phone_number import PhoneNumber
+from minilend_python.models.owner import Owner
+from minilend_python.models.borrower import Borrower
+from minilend_python.models.category import Category
+from minilend_python.models.item import Tool
 
 
 def main() -> None:
@@ -24,6 +24,7 @@ def main() -> None:
 
     category1 = Category("Tools")
     category2 = Category("Workshop")
+    category3 = Category("Electronics")
 
     drill = Tool(
         name="Power Drill",
@@ -41,6 +42,7 @@ def main() -> None:
 
     category1.add_item(drill)
     category2.add_item(drill)
+    category3.add_item(drill)
 
     category1.update_item(drill, drill2)
     print(drill)
@@ -56,7 +58,7 @@ def main() -> None:
     print(f"Returned: {drill.returned}")
     overdue = drill.due_date <= datetime.now().strftime("%Y-%m-%d")
     print(f"Overdue: {overdue}")
-    category1.view_items()
+    print(f"Categories of the item: {drill.view_categories()}.")
 
 if __name__ == "__main__":
     main()
