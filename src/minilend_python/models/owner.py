@@ -11,11 +11,16 @@ if TYPE_CHECKING:
 class Owner:
     def __init__(self, name: str) -> None:
         self.name = name
-        self.phone_numbers: List[PhoneNumber] = []
-        self.items: List["Item"] = []
+        self._phone_numbers: List[PhoneNumber] = []
+        self.items: List[Item] = []
+
+    @property
+    def phone_numbers(self) -> List[PhoneNumber]:
+        return self._phone_numbers
 
     def add_phone_number(self, phone: PhoneNumber) -> None:
-        self.phone_numbers.append(phone)
+        if phone not in self._phone_numbers:
+            self.phone_numbers.append(phone)
 
     def add_item(self, item: "Item") -> None:
         if item not in self.items:
