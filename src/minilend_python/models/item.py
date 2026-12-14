@@ -27,17 +27,28 @@ class Item(ABC):
         self.owner: Owner | None = None
         self.borrower: Borrower | None = None
 
-    def add_category(self, category: Category) -> None:
+    def add_category(
+        self,
+        category: Category
+    ) -> None:
         if category not in self.categories:
             self.categories.append(category)
 
-    def set_owner(self, owner: Owner) -> None:
+    def set_owner(
+        self,
+        owner: Owner
+    ) -> None:
         self.owner = owner
         owner.add_item(self)
 
-    def set_borrower(self, borrower: Borrower) -> None:
+    def set_borrower(
+        self,
+        borrower: Borrower | None
+    ) -> None:
         self.borrower = borrower
-        borrower.borrow_item(self)
+
+        if borrower is not None:
+            borrower.borrow_item(self)
 
     def __str__(self) -> str:
         return self.name
