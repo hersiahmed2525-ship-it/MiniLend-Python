@@ -10,10 +10,14 @@ if TYPE_CHECKING:
 
 class Owner:
     def __init__(self, name: str) -> None:
-        self.name = name
+        self.__name = name
         self._phone_numbers: List[PhoneNumber] = []
         self.items: List[Item] = []
 
+    @property
+    def name(self) -> str:
+        return self.__name
+    
     @property
     def phone_numbers(self) -> List[PhoneNumber]:
         return self._phone_numbers

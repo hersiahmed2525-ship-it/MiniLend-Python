@@ -15,7 +15,7 @@ class Borrower:
         self.items: List["Item"] = []
 
     @property
-    def name(self, name: str) -> str:
+    def name(self) -> str:
         return self.__name
     
     def add_phone_number(self, phone: PhoneNumber) -> None:
