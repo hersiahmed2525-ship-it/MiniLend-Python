@@ -155,15 +155,15 @@ def list_all():
         print(f"  {c}")
 
     print("--- Items ---")
-    for i in items:
-        status = "returned" if i.returned else "lent out"
-        print(f"  {i} | owner: {i.owner.name} | {status}")
+    for item in items:
+        status = "returned" if item.returned else "lent out"
+        print(f"  {item} | owner: {item.owner.name} | {status}")
 
     print("--- Records ---")
-    for r in records:
-        back = r.return_date or "not returned"
-        print(f"  {r.borrower.name} -> {r.item.name} "
-              f"({r.lend_date} .. {back})")
+    for record in records:
+        back = record.return_date or "not returned"
+        print(f"  {record.borrower.name} -> {record.item.name} "
+              f"({record.lend_date} .. {back})")
     print()
 
 
