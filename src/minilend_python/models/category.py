@@ -4,8 +4,11 @@ class Category:
 
     def __init__(self, name: str):
         self.name = name
-        self.items: list[Item] = []
+        self.items: list = []
 
+    def view_items(self) -> list:
+        return [item for item in self.items]
+    
     def add_item(self, item: Item) -> None:
         self.items.append(item)
 
