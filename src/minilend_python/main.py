@@ -14,43 +14,44 @@ items = []
 records = []
 
 
-# ---- lookup helpers ----
+# ---- input helpers ----
 
-def required_input(prompt):
+def get_required_input(prompt):
     value = input(prompt).strip()
-    if not value:
-        print("Input cannot be empty.")
-        return None
+    while not value:
+        print("This field is required.")
+        value = input(prompt).strip()
     return value
 
+
+# ---- lookup helpers ----
+
 def find_person(name):
-    for p in people:
-        if p.name.lower() == name.lower():
-            return p
+    for person in people:
+        if person.name.lower() == name.lower():
+            return person
     return None
 
 
 def find_category(name):
-    for c in categories:
-        if c.name.lower() == name.lower():
-            return c
+    for category in categories:
+        if category.name.lower() == name.lower():
+            return category
     return None
 
 
 def find_item(name):
-    for i in items:
-        if i.name.lower() == name.lower():
-            return i
+    for item in items:
+        if item.name.lower() == name.lower():
+            return item
     return None
 
 
 # ---- actions ----
 
 def add_person():
-    name = required_input("Name: ")
-    phone = required_input("Phone: ")
-    if name is None or phone is None:
-        return
+    name = get_required_input("Name: ")
+    phone = get_required_input("Phone: ")
     if find_person(name):
         print(f"{name} already exists.")
         return
@@ -59,9 +60,7 @@ def add_person():
 
 
 def add_category():
-    name = required_input("Category name: ")
-    if name is None:
-        return
+    name = get_required_input("Category name: ")
     if find_category(name):
         print(f"Category {name} already exists.")
         return
@@ -74,17 +73,11 @@ def add_item():
         print("Add a person and a category first.")
         return
 
-    name = required_input("Item name: ")
-    value_input = required_input("Value: ")
-    due = required_input("Due date (YYYY-MM-DD): ")
-    owner_name = required_input("Owner name: ")
-    category_name = required_input("Category name: ")
-    if any(value is None for value in (name, value_input, due, owner_name, category_name)):
-        return
-
-    value = float(value_input)
-    owner = find_person(owner_name)
-    category = find_category(category_name)
+    name = get_required_input("Item name: ")
+    value = float(get_required_input("Value: "))
+    due = get_required_input("Due date (YYYY-MM-DD): ")
+    owner = find_person(get_required_input("Owner name: "))
+    category = find_category(get_required_input("Category name: "))
 
     if not owner:
         print("Owner not found.")
@@ -101,12 +94,8 @@ def add_item():
 
 
 def lend_item():
-    item_name = required_input("Item to lend: ")
-    borrower_name = required_input("Borrower name: ")
-    if item_name is None or borrower_name is None:
-        return
-    item = find_item(item_name)
-    borrower = find_person(borrower_name)
+    item = find_item(get_required_input("Item to lend: "))
+    borrower = find_person(get_required_input("Borrower name: "))
 
     if not item:
         print("Item not found.")
@@ -128,10 +117,7 @@ def lend_item():
 
 
 def return_item():
-    item_name = required_input("Item being returned: ")
-    if item_name is None:
-        return
-    item = find_item(item_name)
+    item = find_item(get_required_input("Item being returned: "))
     if not item:
         print("Item not found.")
         return
@@ -147,12 +133,12 @@ def return_item():
 
 def list_all():
     print("\n--- People ---")
-    for p in people:
-        print(f"  {p}")
+    for person in people:
+        print(f"  {person}")
 
     print("--- Categories ---")
-    for c in categories:
-        print(f"  {c}")
+    for category in categories:
+        print(f"  {category}")
 
     print("--- Items ---")
     for item in items:
@@ -161,20 +147,21 @@ def list_all():
 
     print("--- Records ---")
     for record in records:
-        back = record.return_date or "not returned"
+        return_date = record.return_date or "not returned"
         print(f"  {record.borrower.name} -> {record.item.name} "
-              f"({record.lend_date} .. {back})")
+              f"({record.lend_date} .. {return_date})")
     print()
 
 
 # ---- menu ----
 
 def main():
-    while True:
-        try:
+    try:
+        while True:
+
             print("\n1) Add person   2) Add category   3) Add item")
             print("4) Lend item    5) Return item    6) List all   0) Quit")
-            choice = input("> ").strip()
+            choice = get_required_input("> ")
 
             if choice == "1":
                 add_person()
@@ -193,11 +180,11 @@ def main():
                 break
             else:
                 print("Invalid choice.")
-        except KeyboardInterrupt:
-            print("\nExiting...")
-            break
-        except Exception as error:
-            print(f"An error occurred: {error}")
+    except (KeyboardInterrupt, EOFError):
+        print("\n Exiting...")
+        SystemExit(1)
+    except Exception as error:
+        print(f"An error occured: {error}")
 
 
 if __name__ == "__main__":
