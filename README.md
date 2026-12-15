@@ -33,13 +33,15 @@ MiniLend-Python/
 ├── src/minilend_python/
 │   ├── main.py                 # Interactive menu and in-memory collections
 │   ├── models/                 # Person, Category, Item, and LendingRecord
+│   ├── scripts/
+│   │   ├── git_management.py         # Future implementation of data
 │   ├── services/
-│   │   └── __init__.py  # Future implementation of data services
+│   │   └── __init__.py         # Future implementation of data services
 │   ├── data/
 │   │   ├── data.json           # Example serialized domain data
 │   │   └── sample_data.py      # Experimental sample-data module
 │   ├── storage/
-│   │   ├── __init__.py          # Future implementation of data storage
+│   │   ├── __init__.py         # Future implementation of data
 │   └── tests/
 │       └── test_lending.py     # Tests an Owner subclass of Person
 ├── src/design/
