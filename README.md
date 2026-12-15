@@ -34,7 +34,7 @@ MiniLend-Python/
 │   ├── main.py                 # Interactive menu and in-memory collections
 │   ├── models/                 # Person, Category, Item, and LendingRecord
 │   ├── scripts/
-│   │   ├── git_management.py         # Future implementation of data
+│   │   ├── git_management.py   # Git management
 │   ├── services/
 │   │   └── __init__.py         # Future implementation of data services
 │   ├── data/
