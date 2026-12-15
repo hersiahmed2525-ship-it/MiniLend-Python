@@ -24,7 +24,7 @@ The interactive CLI can:
 
 Ownership is currently represented by a `Person` on `Item.owner`; the CLI asks for a person by name and does not require a separate `Owner` class. Likewise, borrowers are `Person` instances rather than a separate `Borrower` class. The test module demonstrates inheritance by defining a test-local `Owner(Person)` subclass and checking that it inherits the `name` property.
 
-The in-memory design means data is reset whenever the program exits. It does not currently load or save `data/data.json`.
+The in-memory design means data is reset whenever the program exits. Given time constraints, it does not currently load or save `data/data.json`.
 
 ## Project Structure
 
