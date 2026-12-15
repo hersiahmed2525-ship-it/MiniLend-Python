@@ -1,42 +1,29 @@
 @startuml MiniLend
-
-abstract class Item {
+class Person {
     - name : str
-    - due_date : str
-    - returned : bool
+    - phone : str
 }
-
-class Tool
-class Book
-
-class Money {
-    - amount : Decimal
-    - currency : str
-}
-
+class Owner extends Person{}
+class Borrower extends Person{}
 class Category {
     - name : str
 }
-
-class Owner {
+class Item {
     - name : str
+    - value : float
+    - due_date : str
+    - returned : bool
+    - owner : Owner
+    - category : Category
 }
-
-class Borrower {
-    - name : str
+class LendingRecord {
+    - item : Item
+    - borrower : Borrower
+    - lend_date : str
+    - return_date : str
 }
-
-class PhoneNumber {
-    - number : str
-}
-
-Item <|-- Tool
-Item <|-- Book
-Item "0..*" --> "1" Money : has value
-Item "0..*" -- "0..*" Category : categorized by
-Owner "0..1" -- "0..*" Item : owns
-Borrower "0..1" -- "0..*" Item : possesses
-Owner "0..*" -- "0..*" PhoneNumber : has
-Borrower "0..*" -- "0..*" PhoneNumber : has
-
-@enduml
+Person "1" <-- "*" Item : owner
+Category "1" <-- "*" Item
+Person "1" <-- "*" LendingRecord : borrower
+Item "1" <-- "*" LendingRecord : item
+@enduml​‌

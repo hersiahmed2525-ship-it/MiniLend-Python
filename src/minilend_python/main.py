@@ -1,64 +1,58 @@
-from decimal import Decimal
-from datetime import datetime
-
-from minilend_python.models.money import Money
-from minilend_python.models.phone_number import PhoneNumber
-from minilend_python.models.owner import Owner
-from minilend_python.models.borrower import Borrower
-from minilend_python.models.category import Category
-from minilend_python.models.item import Tool
+from datetime import date
 
 
-def main() -> None:
-    money = Money(Decimal("1500.00"), "KES")
+class Person:
+    """Someone who owns or borrows items."""
 
-    owner = Owner("John")
-    owner.add_phone_number(
-        PhoneNumber("+254700111222")
-    )
+    def __init__(self, name, phone):
+        self.name = name
+        self.phone = phone
 
-    borrower = Borrower("Jane")
-    borrower.add_phone_number(
-        PhoneNumber("+254711333444")
-    )
+    def __str__(self):
+        return f"{self.name} ({self.phone})"
 
-    category1 = Category("Tools")
-    category2 = Category("Workshop")
-    category3 = Category("Electronics")
 
-    drill = Tool(
-        name="Power Drill",
-        due_date="2026-12-20",
-        value=money,
-    )
-    drill2 = Tool(
-            name="Power Drill 2",
-            due_date="2026-12-20",
-            value=money,
-        )
+class Category:
+    """A simple group for items, e.g. 'Tools' or 'Books'."""
 
-    drill.set_owner(owner)
-    drill.set_borrower(borrower)
+    def __init__(self, name):
+        self.name = name
 
-    category1.add_item(drill)
-    category2.add_item(drill)
-    category3.add_item(drill)
+    def __str__(self):
+        return self.name
 
-    category1.update_item(drill, drill2)
-    print(drill)
-    print(f"Value: {drill.value}")
-    print(f"Owner: {drill.owner}")
-    print(f"Borrower: {drill.borrower}")
-    print(
-        "Categories:",
-        [c.name for c in drill.categories]
-    )
-    print([item.name for item in borrower.items])
-    drill.set_borrower(None)
-    print(f"Returned: {drill.returned}")
-    overdue = drill.due_date <= datetime.now().strftime("%Y-%m-%d")
-    print(f"Overdue: {overdue}")
-    print(f"Categories of the item: {drill.view_categories()}.")
 
-if __name__ == "__main__":
-    main()
+class Item:
+    """Something that can be lent out."""
+
+    def __init__(self, name, value, due_date, owner, category):
+        self.name = name
+        self.value = value
+        self.due_date = due_date
+        self.returned = False
+        self.owner = owner          # Person
+        self.category = category    # Category
+
+    def mark_returned(self):
+        self.returned = True
+
+    def __str__(self):
+        status = "returned" if self.returned else "lent out"
+        return f"{self.name} ({self.category}) - {status}"
+
+
+class LendingRecord:
+    """One loan of one item to one person."""
+
+    def __init__(self, item, borrower, lend_date, return_date=None):
+        self.item = item
+        self.borrower = borrower
+        self.lend_date = lend_date
+        self.return_date = return_date
+
+    def is_open(self):
+        return self.return_date is None
+
+    def __str__(self):
+        return (f"{self.borrower.name} borrowed {self.item.name} "
+                f"on {self.lend_date}")
