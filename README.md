@@ -96,6 +96,14 @@ Run the test command from the project root:
 & ".venv\Scripts\python.exe" -m pytest
 ```
 
+## Easy Setup (Modern)
+
+```powershell
+pip install uv
+uv run minilend-python
+uv run pytest
+```
+
 ## Example Session
 
 A typical flow is:
