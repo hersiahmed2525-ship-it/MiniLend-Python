@@ -16,6 +16,13 @@ records = []
 
 # ---- lookup helpers ----
 
+def required_input(prompt):
+    value = input(prompt).strip()
+    if not value:
+        print("Input cannot be empty.")
+        return None
+    return value
+
 def find_person(name):
     for p in people:
         if p.name.lower() == name.lower():
@@ -40,8 +47,10 @@ def find_item(name):
 # ---- actions ----
 
 def add_person():
-    name = input("Name: ").strip()
-    phone = input("Phone: ").strip()
+    name = required_input("Name: ")
+    phone = required_input("Phone: ")
+    if name is None or phone is None:
+        return
     if find_person(name):
         print(f"{name} already exists.")
         return
@@ -50,7 +59,9 @@ def add_person():
 
 
 def add_category():
-    name = input("Category name: ").strip()
+    name = required_input("Category name: ")
+    if name is None:
+        return
     if find_category(name):
         print(f"Category {name} already exists.")
         return
@@ -63,11 +74,17 @@ def add_item():
         print("Add a person and a category first.")
         return
 
-    name = input("Item name: ").strip()
-    value = float(input("Value: "))
-    due = input("Due date (YYYY-MM-DD): ").strip()
-    owner = find_person(input("Owner name: ").strip())
-    category = find_category(input("Category name: ").strip())
+    name = required_input("Item name: ")
+    value_input = required_input("Value: ")
+    due = required_input("Due date (YYYY-MM-DD): ")
+    owner_name = required_input("Owner name: ")
+    category_name = required_input("Category name: ")
+    if any(value is None for value in (name, value_input, due, owner_name, category_name)):
+        return
+
+    value = float(value_input)
+    owner = find_person(owner_name)
+    category = find_category(category_name)
 
     if not owner:
         print("Owner not found.")
@@ -84,8 +101,12 @@ def add_item():
 
 
 def lend_item():
-    item = find_item(input("Item to lend: ").strip())
-    borrower = find_person(input("Borrower name: ").strip())
+    item_name = required_input("Item to lend: ")
+    borrower_name = required_input("Borrower name: ")
+    if item_name is None or borrower_name is None:
+        return
+    item = find_item(item_name)
+    borrower = find_person(borrower_name)
 
     if not item:
         print("Item not found.")
@@ -107,7 +128,10 @@ def lend_item():
 
 
 def return_item():
-    item = find_item(input("Item being returned: ").strip())
+    item_name = required_input("Item being returned: ")
+    if item_name is None:
+        return
+    item = find_item(item_name)
     if not item:
         print("Item not found.")
         return
@@ -146,9 +170,8 @@ def list_all():
 # ---- menu ----
 
 def main():
-    try:
-        while True:
-
+    while True:
+        try:
             print("\n1) Add person   2) Add category   3) Add item")
             print("4) Lend item    5) Return item    6) List all   0) Quit")
             choice = input("> ").strip()
@@ -170,8 +193,11 @@ def main():
                 break
             else:
                 print("Invalid choice.")
-    except Exception as e:
-            print(f"An error occured: {e}")
+        except KeyboardInterrupt:
+            print("\nExiting...")
+            break
+        except Exception as error:
+            print(f"An error occurred: {error}")
 
 
 if __name__ == "__main__":
