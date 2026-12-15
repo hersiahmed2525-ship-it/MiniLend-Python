@@ -99,9 +99,9 @@ Run the test command from the project root:
 ## Easy Setup (Modern)
 
 ```powershell
-pip install uv
-uv run minilend-python
-uv run pytest
+pip install uv                  # Install uv, a fast Python project and package manager
+uv run minilend-python          # Run the configured MiniLend CLI command
+uv run pytest                   # Run the test suite in the project environment
 ```
 
 ## Example Session
