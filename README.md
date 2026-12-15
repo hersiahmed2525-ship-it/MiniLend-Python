@@ -1,117 +1,117 @@
 # MiniLend Python
 
-MiniLend is my personal Python project. I'm **Hersi Ahmed**, and I'm using it to explore a familiar lending story: I own something useful, lend it to someone, and need a clear way to track ownership, possession, value, and category.
+MiniLend is a small Python command-line project for practicing domain modeling and object-oriented lending workflows. It maintains people, categories, lendable items, and lending records in memory during a session.
 
-I started the project on **Thursday, December 10, 2026**. I'm building it as a practical exploration of object-oriented modeling, with the goal of keeping the code and UML design understandable as the project grows.
+## Current Features
+
+The interactive CLI can:
+
+- add people with names and phone numbers;
+- add categories and attach one category to a new item;
+- add items with a name, numeric value, due date, owner, and category;
+- lend an item to a person and create a lending record;
+- mark an item returned using the current date; and
+- list people, categories, items, and lending records.
 
 ## Domain Model
 
-| Concept | Responsibility |
+| Concept | Implementation |
 |---|---|
-| `Item` | Represents a lendable object and its value, status, owner, and borrower |
-| `Tool` / `Book` | Specialized item types |
-| `Owner` | Owns one or more items |
-| `Borrower` | Currently possesses one or more items |
-| `Category` | Classifies items into one or more categories |
-| `Money` | Represents an item's monetary value |
-| `PhoneNumber` | Stores contact information for an owner or borrower |
+| `Person` | Stores a name and phone number. |
+| `Category` | Stores a name and a list of items. |
+| `Item` | Stores a name, numeric value, due date, owner `Person`, category, and returned status. |
+| `LendingRecord` | Links a borrower `Person` to an item and records lend and return dates. |
 
-The model separates ownership from possession so that an owner and the person borrowing an item may be represented independently.
+Ownership is currently represented by a `Person` on `Item.owner`; the CLI asks for a person by name and does not require a separate `Owner` class. Likewise, borrowers are `Person` instances rather than a separate `Borrower` class. The test module demonstrates inheritance by defining a test-local `Owner(Person)` subclass and checking that it inherits the `name` property.
 
-## Relationships
-
-- An `Owner` can own multiple `Item` objects.
-- A `Borrower` can possess multiple `Item` objects.
-- An `Item` can belong to multiple `Category` objects.
-- An `Item` is associated with a `Money` value.
-- `Owner` and `Borrower` can have one or more `PhoneNumber` objects.
-- `Tool` and `Book` specialize `Item`.
+The in-memory design means data is reset whenever the program exits. It does not currently load or save `data/data.json`.
 
 ## Project Structure
 
 ```text
-MiniLend Python/
-├── README.md
+MiniLend-Python/
+├── src/minilend_python/
+│   ├── main.py                 # Interactive menu and in-memory collections
+│   ├── models/                 # Person, Category, Item, and LendingRecord
+│   ├── services/
+│   │   └── lending_service.py  # Item lending/return helper
+│   ├── data/
+│   │   ├── data.json           # Example serialized domain data
+│   │   └── sample_data.py      # Experimental sample-data module
+│   └── tests/
+│       └── test_lending.py     # Tests an Owner subclass of Person
+├── src/design/
+│   ├── current_design.wsd
+│   └── future_design.wsd
 ├── pyproject.toml
-└── src/
-    ├── design/
-    │   └── design.wsd
-    └── minilend_python/
-        ├── __init__.py
-        ├── main.py
-        ├── data/
-        ├── models/
-        ├── services/
-        └── tests/
+└── CONTRIBUTING.md
 ```
 
-## UML Design
+`LendingService` is separate from the CLI and currently changes an item's borrower state directly. The CLI uses `LendingRecord` and `Item.returned` instead.
 
-The PlantUML source is maintained in [src/design/design.wsd](src/design/design.wsd).
+## UML Designs
 
-To view or edit the diagram in Visual Studio Code:
+PlantUML sources are maintained in:
+
+- [src/design/current_design.wsd](src/design/current_design.wsd)
+- [src/design/future_design.wsd](src/design/future_design.wsd)
+
+To preview a diagram in Visual Studio Code:
 
 1. Install the [PlantUML extension](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml).
-2. Open `src/design/design.wsd`.
-3. Press `Alt+D` or use **PlantUML: Preview Current Diagram** from the Command Palette.
+2. Open a `.wsd` file.
+3. Use **PlantUML: Preview Current Diagram** or press `Alt+D`.
 
 A Java runtime is required for PlantUML rendering.
 
-## My Project Story and Progress
+## Requirements
 
-I started with a concrete scenario: I own a power drill, Ali borrows it, and the drill belongs to the Tools and Workshop categories. Modeling this scenario helps me work through practical questions: does ownership change when I lend an item, can an item have several categories, and how should its value be represented?
+- Python 3.15 or later
+- `pytest` 9 or later for development tests
+- No third-party runtime dependencies
 
-The current model keeps ownership separate from possession, allows items to belong to multiple categories, and represents value with `Money`. I'm building MiniLend incrementally, using a runnable example, tests, and a PlantUML diagram to keep the design grounded in the lending story.
-
-### Project Timeline
-
-This timeline follows the project from its start:
-
-| Date | Milestone |
-|---|---|
-| **Thursday, December 10, 2026** | **Project start and initial commit.** I began MiniLend and recorded its starting point in Git. |
-| **Sunday, December 13, 2026** | **Project documentation.** I expanded the README with the project narrative, setup instructions, and contribution workflow. |
-
-The timeline reflects the dates I use for these milestones. To view the commit history, run `git log --oneline --reverse`.
+This project uses `uv_build` for packaging.
 
 ## Getting Started
 
-### Requirements
-
-- Python 3.15 or later
-- A virtual environment
-- `pytest` for tests
-
-### Run the Example
+Create or activate the project virtual environment, then run the CLI:
 
 ```powershell
 & ".venv\Scripts\python.exe" -m minilend_python.main
 ```
 
-### Run Tests
-
-```powershell
-& ".venv\Scripts\python.exe" -m pytest
-```
-
-### Run the Installed Command
-
-After installing the project, run:
+After installing the package, the configured console command is:
 
 ```powershell
 minilend-python
 ```
 
-## Contributing and Git
+Run the test command from the project root:
 
-Changes should be made on a short-lived branch, tested locally, and submitted as a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the suggested Git workflow and commit conventions. New pull requests use the checklist in [the PR template](.github/pull_request_template.md).
+```powershell
+& ".venv\Scripts\python.exe" -m pytest
+```
 
-## Example Scenario
+## Example Session
 
-- **Owner:** Hersi
-- **Borrower:** Ali
-- **Item:** Power Drill
-- **Categories:** Tools, Workshop
-- **Value:** 1,500 KES
+A typical flow is:
 
-The example creates the objects, assigns ownership and borrowing relationships, and categorizes the item.
+1. add Hersi as a person;
+2. add Ali as a person;
+3. add a category such as `Tools`;
+4. add a cordless drill with Hersi as owner and `Tools` as category;
+5. lend the drill to Ali; and
+6. mark the drill returned.
+
+Use menu option `6` to view the current in-memory state.
+
+## Current Limitations
+
+- records and objects are not persisted;
+- an item has one category in the CLI model, although `Category.items` supports category membership;
+- the CLI does not use separate owner or borrower subclasses; the `Owner` subclass exists only in `test_lending.py` to demonstrate inheritance;
+- due dates and lending dates are stored as strings.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local check commands and Git workflow. Pull requests should follow [the PR template](.github/pull_request_template.md).
