@@ -1,15 +1,22 @@
 class LendingRecord:
-    """One loan of one item to one person."""
-
-    def __init__(self, item, borrower, lend_date, return_date=None):
-        self.item = item
+    def __init__(
+        self,
+        borrower,
+        item,
+        lend_date: str,
+    ):
         self.borrower = borrower
+        self.item = item
         self.lend_date = lend_date
+        self.return_date = None
+
+    def return_item(self, return_date: str) -> None:
         self.return_date = return_date
+        self.item.mark_returned()
 
-    def is_open(self):
-        return self.return_date is None
-
-    def __str__(self):
-        return (f"{self.borrower.name} borrowed {self.item.name} "
-                f"on {self.lend_date}")
+    def __str__(self) -> str:
+        return (
+            f"{self.borrower.name} borrowed "
+            f"{self.item.name} on "
+            f"{self.lend_date}"
+        )
