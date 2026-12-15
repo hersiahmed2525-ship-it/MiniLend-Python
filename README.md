@@ -34,10 +34,12 @@ MiniLend-Python/
 │   ├── main.py                 # Interactive menu and in-memory collections
 │   ├── models/                 # Person, Category, Item, and LendingRecord
 │   ├── services/
-│   │   └── lending_service.py  # Item lending/return helper
+│   │   └── __init__.py  # Future implementation of data services
 │   ├── data/
 │   │   ├── data.json           # Example serialized domain data
 │   │   └── sample_data.py      # Experimental sample-data module
+│   ├── storage/
+│   │   ├── __init__.py          # Future implementation of data storage
 │   └── tests/
 │       └── test_lending.py     # Tests an Owner subclass of Person
 ├── src/design/
