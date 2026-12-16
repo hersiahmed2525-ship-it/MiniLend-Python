@@ -158,6 +158,7 @@ def list_all():
 
 def main():
     try:
+        print("="*30, "MiniLend","="*30)
         while True:
 
             print("\n1) Add person   2) Add category   3) Add item")
