@@ -7,7 +7,7 @@ class Category:
         self.items: list = []
 
     def view_items(self) -> list:
-        return [item for item in self.items]
+        return [item for item in self.items if item.name.lower() == self.name.lower()]
     
     def add_item(self, item: Item) -> None:
         self.items.append(item)
